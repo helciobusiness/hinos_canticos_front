@@ -77,7 +77,7 @@ export const HomePage: React.FC = () => {
         </h1>
 
         <p className="hero-editorial-subtitle">
-          Edição Digital Oficial • 581 Hinos da Fé Cristã e Canto Congregacional
+          Edição Digital Oficial • 581 Hinos Disponíveis (1 a 764) da Fé Cristã e Canto Congregacional
         </p>
 
         {/* Barra de Acesso Rápido Compacta */}
@@ -229,7 +229,7 @@ export const HomePage: React.FC = () => {
               title="Inverter ordem"
             >
               <ArrowDownUp size={14} />
-              <span>{sortOrder === 'asc' ? 'Crescente (1→581)' : 'Decrescente (581→1)'}</span>
+              <span>{sortOrder === 'asc' ? 'Crescente (1→764)' : 'Decrescente (764→1)'}</span>
             </button>
           </div>
 

@@ -54,7 +54,7 @@ export const MainLayout: React.FC = () => {
             gap: 8,
           }}
         >
-          <WifiOff size={15} /> Modo Offline Ativo • Todos os 581 hinos disponíveis
+          <WifiOff size={15} /> Modo Offline Ativo • 581 hinos disponíveis (1 a 764)
         </div>
       )}
 

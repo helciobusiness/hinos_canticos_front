@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Search, Heart, Clock, Download, QrCode } from 'lucide-react';
+import { Search, Heart, Clock, Download, QrCode, BookOpen } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 import { usePWA } from '../hooks/usePWA';
 import { useTheme } from '../hooks/useTheme';
@@ -35,6 +35,9 @@ export const Navbar: React.FC<{
         <nav className="nav-desktop-links" aria-label="Navegação principal">
           <Link to="/" className={`nav-link ${isActive('/') ? 'active' : ''}`}>
             Início
+          </Link>
+          <Link to="/biblia" className={`nav-link ${isActive('/biblia') ? 'active' : ''}`}>
+            <BookOpen size={15} /> Bíblia
           </Link>
           <Link to="/pesquisar" className={`nav-link ${isActive('/pesquisar') ? 'active' : ''}`}>
             <Search size={15} /> Pesquisar

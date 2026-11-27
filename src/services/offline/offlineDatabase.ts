@@ -335,25 +335,35 @@ export async function searchOfflineHinos(
 }
 
 /**
- * Hino anterior offline
+ * Hino anterior offline (encontra o hino com maior número que seja menor que 'numero')
  */
 export async function getOfflineAnterior(numero: number): Promise<{ numero: number; titulo: string } | null> {
   const all = await getAllOfflineHinos();
-  const index = all.findIndex((h) => h.numero === numero);
-  if (index > 0) {
-    return { numero: all[index - 1].numero, titulo: all[index - 1].titulo };
+  for (let i = all.length - 1; i >= 0; i--) {
+    if (all[i].numero < numero) {
+      return { numero: all[i].numero, titulo: all[i].titulo };
+    }
   }
   return null;
 }
 
 /**
- * Hino seguinte offline
+ * Hino seguinte offline (encontra o hino com menor número que seja maior que 'numero')
  */
 export async function getOfflineSeguinte(numero: number): Promise<{ numero: number; titulo: string } | null> {
   const all = await getAllOfflineHinos();
-  const index = all.findIndex((h) => h.numero === numero);
-  if (index >= 0 && index < all.length - 1) {
-    return { numero: all[index + 1].numero, titulo: all[index + 1].titulo };
+  for (let i = 0; i < all.length; i++) {
+    if (all[i].numero > numero) {
+      return { numero: all[i].numero, titulo: all[i].titulo };
+    }
   }
   return null;
+}
+
+/**
+ * Retorna o conjunto (Set) de números de hinos disponíveis localmente
+ */
+export async function getAvailableHymnNumbersSet(): Promise<Set<number>> {
+  const all = await getAllOfflineHinos();
+  return new Set(all.map((h) => h.numero));
 }

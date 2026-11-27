@@ -29,7 +29,7 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({ isOpen, onClose })
 
   // Determina a URL para partilha (usa window.location.origin)
   const appUrl = typeof window !== 'undefined' ? window.location.origin : 'https://hinariodigital.app';
-  const shareMessage = `Aceda ao hinário digital oficial da IEIA com todos os 581 hinos e cânticos com funcionamento 100% offline: ${appUrl}`;
+  const shareMessage = `Aceda ao hinário digital oficial da IEIA com os hinos e cânticos com funcionamento 100% offline: ${appUrl}`;
 
   useEffect(() => {
     if (isOpen) {
@@ -70,7 +70,7 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({ isOpen, onClose })
       try {
         await navigator.share({
           title: 'Hinos & Cânticos — IEIA',
-          text: 'Consulte, cante e guarde todos os 581 hinos da Igreja Evangélica dos Irmãos em Angola com funcionamento offline.',
+          text: 'Consulte, cante e guarde os hinos da Igreja Evangélica dos Irmãos em Angola com funcionamento offline.',
           url: appUrl,
         });
       } catch (err: any) {
@@ -172,7 +172,7 @@ export const ShareAppModal: React.FC<ShareAppModalProps> = ({ isOpen, onClose })
             <ol>
               <li>Aponte a câmara do seu smartphone para o código acima.</li>
               <li>Toque na notificação ou abra o link <span class="url-badge">${appUrl}</span>.</li>
-              <li>Toque em <strong>"Instalar"</strong> para ter todos os 581 hinos offline no telemóvel!</li>
+              <li>Toque em <strong>"Instalar"</strong> para ter os hinos offline no telemóvel!</li>
             </ol>
           </div>
 

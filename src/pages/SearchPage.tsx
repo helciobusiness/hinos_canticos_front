@@ -182,7 +182,7 @@ export const SearchPage: React.FC = () => {
         <div style={{ textAlign: 'center', padding: '48px 20px', color: 'var(--text-muted)' }}>
           <Music size={40} style={{ margin: '0 auto 12px', opacity: 0.4 }} />
           <p style={{ fontSize: '0.95rem' }}>
-            Digite no campo acima para pesquisar entre os 581 hinos e cânticos da IEIA.
+            Digite no campo acima para pesquisar entre os hinos e cânticos da IEIA.
           </p>
           <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap', marginTop: 16 }}>
             <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>Sugestões rápidas:</span>

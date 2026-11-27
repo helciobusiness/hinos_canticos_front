@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { BookOpen, Search, Heart, Clock, Download } from 'lucide-react';
+import { BookOpen, Music, Search, Heart, Clock, Download } from 'lucide-react';
 import { useFavorites } from '../hooks/useFavorites';
 import { usePWA } from '../hooks/usePWA';
 
@@ -19,8 +19,13 @@ export const BottomNav: React.FC<{ onOpenInstallModal?: () => void }> = ({ onOpe
     <nav className="bottom-nav" aria-label="Navegação móvel inferior">
       <div className="bottom-nav-inner">
         <Link to="/" className={`bottom-nav-item ${isActive('/') ? 'active' : ''}`}>
-          <BookOpen size={20} />
+          <Music size={20} />
           <span>Hinos</span>
+        </Link>
+
+        <Link to="/biblia" className={`bottom-nav-item ${isActive('/biblia') ? 'active' : ''}`}>
+          <BookOpen size={20} />
+          <span>Bíblia</span>
         </Link>
 
         <Link to="/pesquisar" className={`bottom-nav-item ${isActive('/pesquisar') ? 'active' : ''}`}>

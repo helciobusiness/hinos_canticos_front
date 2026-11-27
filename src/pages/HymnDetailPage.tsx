@@ -7,6 +7,7 @@ import {
   Share2,
   Type,
   ArrowLeft,
+  ArrowRight,
   Maximize2,
   Minimize2,
   Copy,
@@ -15,6 +16,7 @@ import {
   BookOpen,
 } from 'lucide-react';
 import { hinosApi } from '../services/api/hinosApi';
+import { getOfflineAnterior, getOfflineSeguinte } from '../services/offline/offlineDatabase';
 import { IHinoDetail } from '../types/hino';
 import { useFavorites } from '../hooks/useFavorites';
 import { useHistory } from '../hooks/useHistory';
@@ -74,27 +76,40 @@ export const HymnDetailPage: React.FC = () => {
 
   const favorited = hino ? isFavorite(hino.numero) : false;
 
+  // Estados para navegação de hinos adjacentes caso o hino solicitado não esteja na coleção
+  const [navAdjacentes, setNavAdjacentes] = useState<{
+    anterior: { numero: number; titulo: string } | null;
+    seguinte: { numero: number; titulo: string } | null;
+  } | null>(null);
+
   // Carregar dados do hino
   const loadHino = useCallback(async (num: number) => {
     try {
       setLoading(true);
       setError(null);
+      setNavAdjacentes(null);
       const data = await hinosApi.getHinoByNumero(num);
       setHino(data);
       addToHistory(data);
       window.scrollTo({ top: 0, behavior: 'instant' });
     } catch (err: any) {
-      setError(err.message || 'Hino não encontrado.');
+      // Se não encontrou o hino, busca os adjacentes disponíveis para permitir navegação fluida
+      const [ant, seg] = await Promise.all([
+        getOfflineAnterior(num).catch(() => null),
+        getOfflineSeguinte(num).catch(() => null),
+      ]);
+      setNavAdjacentes({ anterior: ant, seguinte: seg });
+      setError(err.message || `Hino ${num} não encontrado nesta edição.`);
     } finally {
       setLoading(false);
     }
   }, [addToHistory]);
 
   useEffect(() => {
-    if (!isNaN(numero) && numero >= 1 && numero <= 581) {
+    if (!isNaN(numero) && numero >= 1 && numero <= 764) {
       loadHino(numero);
     } else {
-      setError('Número de hino inválido.');
+      setError('Número de hino inválido. O hinário compreende os números de 1 a 764.');
       setLoading(false);
     }
   }, [numero, loadHino]);
@@ -291,16 +306,64 @@ export const HymnDetailPage: React.FC = () => {
 
   if (error || !hino) {
     return (
-      <div style={{ textAlign: 'center', padding: '60px 20px' }}>
-        <h2 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: 8, color: 'var(--red-primary)' }}>
-          Hino não encontrado
+      <div style={{ textAlign: 'center', padding: '60px 20px', maxWidth: 640, margin: '0 auto' }}>
+        <div
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 6,
+            background: 'var(--red-tint)',
+            color: 'var(--red-primary)',
+            padding: '4px 12px',
+            borderRadius: 'var(--radius-full)',
+            fontSize: '0.82rem',
+            fontWeight: 700,
+            marginBottom: 16,
+          }}
+        >
+          <BookOpen size={14} />
+          <span>HINO {formatHinoNumero(numero)} • EDIÇÃO DIGITAL</span>
+        </div>
+
+        <h2 style={{ fontSize: '1.45rem', fontWeight: 800, marginBottom: 12, color: 'var(--text-primary)' }}>
+          Hino {numero} ainda não digitalizado
         </h2>
-        <p style={{ color: 'var(--text-secondary)', marginBottom: 24 }}>
-          {error || `O hino número ${rawNumero} não existe ou não pôde ser carregado.`}
+        <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: 28, fontSize: '0.95rem' }}>
+          {error?.includes('compreende')
+            ? error
+            : `O hino ${numero} pertence ao hinário (1 a 764), mas ainda não se encontra digitalizado nesta edição da aplicação. Pode continuar navegando diretamente para o hino disponível mais próximo:`}
         </p>
-        <Link to="/" className="btn btn-primary">
-          <ArrowLeft size={18} /> Voltar para a Coleção
-        </Link>
+
+        {navAdjacentes && (navAdjacentes.anterior || navAdjacentes.seguinte) && (
+          <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 28 }}>
+            {navAdjacentes.anterior && (
+              <Link
+                to={`/hino/${formatHinoNumero(navAdjacentes.anterior.numero)}`}
+                className="btn btn-secondary"
+                style={{ padding: '10px 18px', borderRadius: 'var(--radius-full)', fontWeight: 650, display: 'flex', alignItems: 'center', gap: 6 }}
+              >
+                <ArrowLeft size={16} />
+                <span>Hino {navAdjacentes.anterior.numero}: {navAdjacentes.anterior.titulo}</span>
+              </Link>
+            )}
+            {navAdjacentes.seguinte && (
+              <Link
+                to={`/hino/${formatHinoNumero(navAdjacentes.seguinte.numero)}`}
+                className="btn btn-primary"
+                style={{ padding: '10px 18px', borderRadius: 'var(--radius-full)', fontWeight: 650, display: 'flex', alignItems: 'center', gap: 6 }}
+              >
+                <span>Hino {navAdjacentes.seguinte.numero}: {navAdjacentes.seguinte.titulo}</span>
+                <ArrowRight size={16} />
+              </Link>
+            )}
+          </div>
+        )}
+
+        <div>
+          <Link to="/" className="btn btn-ghost" style={{ fontSize: '0.9rem' }}>
+            <ArrowLeft size={16} /> Voltar para a Coleção de Hinos
+          </Link>
+        </div>
       </div>
     );
   }

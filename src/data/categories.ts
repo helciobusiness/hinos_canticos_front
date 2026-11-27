@@ -61,7 +61,7 @@ export const CATEGORIAS_HINOS: IHymnCategory[] = [
     nome: 'Esperança e Glória',
     descricao: 'A segunda vinda, a pátria celeste e a eternidade',
     icone: 'Sun',
-    faixaNumeros: { min: 511, max: 581 },
-    hinosExemplo: [515, 530, 545, 560, 575, 581],
+    faixaNumeros: { min: 511, max: 764 },
+    hinosExemplo: [515, 530, 560, 607, 650, 764],
   },
 ];

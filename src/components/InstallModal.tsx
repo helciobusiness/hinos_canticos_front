@@ -69,7 +69,7 @@ export const InstallModal: React.FC<InstallModalProps> = ({ isOpen, onClose }) =
         ) : isInstallable ? (
           <div>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', marginBottom: 20 }}>
-              Instale o Hinos & Cânticos no seu dispositivo para ter todos os 581 hinos com acesso instantâneo na palma da mão, mesmo sem sinal de rede ou dados móveis.
+              Instale o Hinos & Cânticos no seu dispositivo para ter todos os hinos com acesso instantâneo na palma da mão, mesmo sem sinal de rede ou dados móveis.
             </p>
             <button
               onClick={async () => {

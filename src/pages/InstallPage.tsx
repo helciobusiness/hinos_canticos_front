@@ -37,7 +37,7 @@ export const InstallPage: React.FC = () => {
           <ShieldCheck size={22} color="var(--red-primary)" style={{ marginBottom: 8 }} />
           <h4 style={{ fontWeight: 650, fontSize: '0.95rem', marginBottom: 4 }}>100% Offline Real</h4>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.82rem' }}>
-            Todos os 581 hinos gravados no aparelho. Abra qualquer letra e pesquise sem gastar dados móveis ou WiFi.
+            Hinos gravados no aparelho. Abra qualquer letra e pesquise sem gastar dados móveis ou WiFi.
           </p>
         </div>
 

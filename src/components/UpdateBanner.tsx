@@ -37,7 +37,7 @@ export const UpdateBanner: React.FC<UpdateBannerProps> = ({
         ) : (
           <>
             <strong>Pronto para uso offline</strong>
-            <span>Todos os 581 hinos estão guardados no dispositivo.</span>
+            <span>Os hinos estão guardados no dispositivo.</span>
           </>
         )}
       </div>

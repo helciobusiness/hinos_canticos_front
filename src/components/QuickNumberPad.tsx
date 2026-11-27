@@ -18,7 +18,7 @@ export const QuickNumberPad: React.FC<QuickNumberPadProps> = ({ onClose, isModal
   // Atualiza a prévia do título do hino em tempo real conforme digita o número
   useEffect(() => {
     const num = parseInt(numero, 10);
-    if (!isNaN(num) && num >= 1 && num <= 581) {
+    if (!isNaN(num) && num >= 1 && num <= 764) {
       let isCurrent = true;
       getOfflineHinoByNumero(num).then((h) => {
         if (isCurrent) {
@@ -35,7 +35,7 @@ export const QuickNumberPad: React.FC<QuickNumberPadProps> = ({ onClose, isModal
 
   const handleOpen = (targetNum?: number) => {
     const num = targetNum ?? parseInt(numero, 10);
-    if (!isNaN(num) && num >= 1 && num <= 581) {
+    if (!isNaN(num) && num >= 1 && num <= 764) {
       navigate(`/hino/${formatHinoNumero(num)}`);
       setNumero('');
       setPreviewTitle(null);
@@ -47,7 +47,7 @@ export const QuickNumberPad: React.FC<QuickNumberPadProps> = ({ onClose, isModal
     if (numero.length < 3) {
       const next = numero + digit;
       const parsed = parseInt(next, 10);
-      if (parsed <= 581) {
+      if (parsed <= 764) {
         setNumero(next);
       }
     }
@@ -71,12 +71,12 @@ export const QuickNumberPad: React.FC<QuickNumberPadProps> = ({ onClose, isModal
           <input
             type="number"
             min="1"
-            max="581"
+            max="764"
             value={numero}
             onChange={(e) => {
               const val = e.target.value.slice(0, 3);
               const parsed = parseInt(val, 10);
-              if (!val || (!isNaN(parsed) && parsed <= 581)) {
+              if (!val || (!isNaN(parsed) && parsed <= 764)) {
                 setNumero(val);
               }
             }}
@@ -86,7 +86,7 @@ export const QuickNumberPad: React.FC<QuickNumberPadProps> = ({ onClose, isModal
                 handleOpen();
               }
             }}
-            placeholder="Nº do hino (1 a 581)..."
+            placeholder="Nº do hino (1 a 764)..."
             aria-label="Digitar número do hino"
           />
 
@@ -105,7 +105,7 @@ export const QuickNumberPad: React.FC<QuickNumberPadProps> = ({ onClose, isModal
         <button
           type="button"
           onClick={() => handleOpen()}
-          disabled={!numero || parseInt(numero, 10) < 1 || parseInt(numero, 10) > 581}
+          disabled={!numero || parseInt(numero, 10) < 1 || parseInt(numero, 10) > 764}
           className="btn btn-primary quick-pad-go-btn"
           aria-label="Abrir hino"
         >
